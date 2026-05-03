@@ -236,10 +236,16 @@ export const users = pgTable('users', {
 });
 ```
 
+**Generate and apply migrations:**
 ```bash
-pnpm run db:generate
-pnpm run db:migrate
+pnpm run db:generate  # Generate migration from schema
+pnpm run db:migrate   # Apply to currently connected Neon branch
 ```
+
+**Tip**: Use the **Neon Local Connect extension** to:
+- View the new table in the Database Schema view
+- Inspect columns and constraints visually
+- Right-click the table to run queries or view data
 
 #### Step 2.5: Implement Server Actions
 ```typescript

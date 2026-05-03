@@ -17,6 +17,7 @@ This is a SvelteKit application configured for deployment on Google Cloud Run. T
 ### Database & ORM
 - **Drizzle ORM**: TypeScript ORM for PostgreSQL
 - **Neon**: Serverless PostgreSQL database
+- **Neon Local Connect Extension**: VS Code extension for local development with branch-based workflows
 
 ### Authentication
 - **Lucia**: Authentication library
@@ -36,6 +37,7 @@ This is a SvelteKit application configured for deployment on Google Cloud Run. T
 - **Prettier**: Code formatting
 - **Storybook**: Component development and documentation
 - **devtools-json**: Development utilities
+- **Rancher Desktop**: Docker Desktop alternative for running containers locally
 
 ## Development Philosophy
 
@@ -131,7 +133,7 @@ This is a SvelteKit application configured for deployment on Google Cloud Run. T
 
 ```bash
 # Development
-pnpm run dev              # Start dev server
+pnpm run dev              # Start dev server (auto-runs Docker socket setup)
 
 # Testing (TDD Workflow)
 pnpm run test:e2e        # Run Playwright E2E tests
@@ -174,12 +176,32 @@ pnpm run preview         # Preview production build
 - Use `m.*` functions for translations in components
 - Language detection and routing handled by SvelteKit
 
-## Database Schema
+## Database Setup
 
+### Local Development
+- Uses **Neon Local Connect VS Code Extension** for branch-based development
+- Connection via localhost: `postgres://neon:npg@localhost:5432/main`
+- Branch switching without changing connection strings
+- Visual schema explorer, SQL editor, and table data editor built into VS Code
+
+### Rancher Desktop Requirement
+- Project uses **Rancher Desktop** (not Docker Desktop due to licensing)
+- Automatic Docker socket symlink setup via `predev` script
+- See `dev-docs/database-setup.md` for detailed setup instructions
+
+### Database Schema
 - Defined using Drizzle ORM in `src/lib/server/db/schema.ts`
 - Migrations in `drizzle/` directory
-- Connection to Neon PostgreSQL
+- Connection to Neon PostgreSQL (cloud in production, local proxy in development)
 - Always run migrations before deploying
+
+### Quick Start
+1. Install Neon Local Connect extension in VS Code/Cursor
+2. Connect to a Neon branch (existing or ephemeral)
+3. Run `pnpm run dev` (automatically sets up Docker socket)
+4. Connection string in `.env`: `DATABASE_URL="postgres://neon:npg@localhost:5432/main"`
+
+For complete setup guide, see: **`dev-docs/database-setup.md`**
 
 ## Deployment (Google Cloud Run)
 
